@@ -21,6 +21,9 @@
   --petrol-deep: #083236;
   --lilac: #f1edf6;
   --edge: clamp(1.25rem, 5vw, 5rem);
+  /* Content stays in a centred column on big screens; section colours still run edge to edge. */
+  --max: 76rem;
+  --pad: max(var(--edge), calc((100% - var(--max)) / 2));
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -41,10 +44,10 @@ li::marker { font-weight: bold; color: var(--tangerine); }
 .small { font-size: 1rem; opacity: .85; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--mustard); color: var(--aubergine-deep); padding: .5rem 1rem; z-index: 2; }
 .skip:focus { left: 1rem; }
-main > section { padding: clamp(3rem, 7vw, 6rem) var(--edge); }
+main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 
 /* Hero: title card beside the free fall */
-.hero { background: var(--aubergine); color: #fff; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(2rem, 5vw, 4.5rem) var(--edge); overflow: hidden; }
+.hero { background: var(--aubergine); color: #fff; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 4.5rem) var(--pad); overflow: hidden; }
 .hero h1 { margin: 0; line-height: 0; }
 .hero svg { width: min(100%, 36rem); height: auto; overflow: visible; }
 .lead { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; max-width: 34ch; margin: 1.75rem 0 1.5rem; }
@@ -55,7 +58,6 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--edge); }
 .needs { font-size: 1rem; max-width: 46ch; }
 .notice { font-size: .9rem; opacity: .85; margin: 0; max-width: 56ch; }
 .hero-shot img { width: 100%; box-shadow: -1.5rem 1.5rem 0 var(--tangerine); }
-.hero-shot figcaption { padding-right: var(--edge); }
 .dot { animation: cross 1.4s cubic-bezier(.3, .1, .2, 1) both; }
 @keyframes cross { from { transform: translateX(-60rem); } }
 
@@ -132,12 +134,11 @@ summary { cursor: pointer; font-weight: bold; font-size: 1.15rem; }
 details p { margin: .75rem 0 .25rem; }
 
 .beta h3 { margin-top: 2rem; }
-footer { background: var(--aubergine); color: #fff; padding: 3rem var(--edge); font-size: 1rem; }
+footer { background: var(--aubergine); color: #fff; padding: 3rem var(--pad); font-size: 1rem; }
 footer p:last-child { margin: 0; }
 
 @media (max-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); padding-right: var(--edge); }
-  .hero-shot figcaption { padding-right: 0; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .aim, .facts, .cols3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 44rem) {
