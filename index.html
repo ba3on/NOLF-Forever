@@ -6,9 +6,18 @@
 <title>NOLF Forever: No One Lives Forever, playing like a game made today</title>
 <meta name="claude:search" content="Project page for NOLF Forever, a free add-on for the 2000 spy shooter No One Lives Forever. Visitors see real screenshots, hold the mouse button to aim down the sights, switch a scene between 4:3 and 32:9 screens and compare cutscene framing. A 1960s title-card look in aubergine, tangerine and mustard.">
 <meta name="description" content="Free add-on for your own copy of NOLF GOTY: widescreen up to 32:9, aiming down the sights, correct timing above 60 fps, modern controls. By Ba3on (ba3on.dev@gmail.com). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.">
+<link rel="canonical" href="https://ba3on.github.io/NOLF-Forever/">
+<meta name="theme-color" content="#3a1036">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ba3on.github.io/NOLF-Forever/">
+<meta property="og:site_name" content="NOLF Forever">
 <meta property="og:title" content="NOLF Forever">
 <meta property="og:description" content="No One Lives Forever on today's PCs: widescreen, high frame rates, aiming down the sights. Free; needs your own copy of the game.">
 <meta property="og:image" content="https://ba3on.github.io/NOLF-Forever/img/hero-cate.jpg">
+<meta property="og:image:width" content="1704">
+<meta property="og:image:height" content="958">
+<meta property="og:image:alt" content="Cate Archer in a red and white racing suit, pistol raised">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233a1036'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f0642b'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%233a1036'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -31,6 +40,7 @@ body { margin: 0; background: var(--lilac); color: var(--aubergine); font: 1.125
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--tangerine); outline-offset: 3px; }
+h2, h3 { scroll-margin-top: 1.5rem; }
 h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 1.25rem; text-wrap: balance; }
 h3, .h3 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .4rem; }
 p { margin: 0 0 1rem; max-width: 64ch; }
@@ -56,8 +66,12 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .button:hover { background: #fff; }
 .hero :focus-visible { outline-color: #fff; }
 .needs { font-size: 1rem; max-width: 46ch; }
+.jump { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: 1rem; }
+.jump li { margin: 0; padding: 0; }
 .notice { font-size: .9rem; opacity: .85; margin: 0; max-width: 56ch; }
 .hero-shot img { width: 100%; box-shadow: -1.5rem 1.5rem 0 var(--tangerine); }
+/* The caption starts below the orange frame, which reaches 1.5rem under the picture. */
+.hero-shot figcaption { margin-top: 2.25rem; }
 .dot { animation: cross 1.4s cubic-bezier(.3, .1, .2, 1) both; }
 @keyframes cross { from { transform: translateX(-60rem); } }
 
@@ -80,7 +94,7 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .aim-frame { position: relative; cursor: crosshair; user-select: none; -webkit-user-select: none; touch-action: manipulation; background: #000; }
 .aim-frame img { width: 100%; pointer-events: none; }
 .aim-frame .up { position: absolute; inset: 0; opacity: 0; transition: opacity .15s ease-out; }
-.aim-frame.aiming #aimads, .aim-frame.scoping #aimscope { opacity: 1; }
+.aim-frame.aiming #aimads { opacity: 1; }
 .aim-controls { display: flex; gap: .75rem; margin-top: .75rem; }
 .aim-controls button { font: inherit; font-weight: bold; color: var(--aubergine); background: #fff; border: 2px solid var(--aubergine); padding: .45rem 1.2rem; cursor: pointer; }
 .aim-controls button[aria-pressed=true] { background: var(--aubergine); color: #fff; }
@@ -106,7 +120,7 @@ input[type=radio] { width: 1.2rem; height: 1.2rem; accent-color: var(--tangerine
 .bars figcaption { margin: 0 0 .5rem; font-weight: bold; opacity: 1; }
 .bar { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); align-items: center; gap: .75rem; margin-bottom: .4rem; font-size: .95rem; }
 .fill { display: block; width: calc(var(--v) * 1%); background: var(--aubergine); color: #fff; padding: .15rem .5rem; font-weight: bold; white-space: nowrap; }
-.bar.warn .fill { background: var(--tangerine); }
+.bar.warn .fill { background: var(--tangerine); color: var(--aubergine-deep); }
 .bar.good .fill { background: var(--petrol); }
 
 /* Cutscenes */
@@ -150,6 +164,7 @@ footer p:last-child { margin: 0; }
 @media (max-width: 44rem) {
   .pillars, .two, .start .cols, .cut-pair { grid-template-columns: minmax(0, 1fr); }
   .bar { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .wide-controls { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -191,6 +206,13 @@ footer p:last-child { margin: 0; }
       <a class="button" href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.23/NOLF-Forever-beta-0.23.zip">Download beta 0.23</a>
       <a href="https://github.com/ba3on/NOLF-Forever/releases">Release notes and checksum</a>
     </div>
+    <nav aria-label="On this page">
+      <ul class="jump">
+        <li><a href="#start-h">How to install</a></li>
+        <li><a href="#faq-h">Questions</a></li>
+        <li><a href="#report">Report a problem</a></li>
+      </ul>
+    </nav>
     <p class="needs">Free, for Windows 10 and 11. You need your own copy of <cite>No One Lives Forever: Game of the Year Edition</cite> (English) installed. Your installation stays untouched.</p>
     <p class="notice">A free add-on made by Ba3on (<a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.</p>
   </div>
@@ -230,18 +252,17 @@ footer p:last-child { margin: 0; }
       <li>While you aim you walk, quietly, even with "Always run" on.</li>
       <li>Scopes open in 0.2 seconds instead of half a second, and the mouse wheel zooms them.</li>
     </ul>
-    <p class="try">Try it: hold the right mouse button on the picture, or touch and hold it, or use the buttons below.</p>
+    <p class="try">Try it: hold the right mouse button on the picture, or touch and hold it, or use the button below.</p>
   </div>
   <figure class="aim-shot">
     <div class="aim-frame" id="aimframe">
-      <img src="img/aim-hip.jpg" width="1704" height="958" alt="A sunny street in Marrakech, a guard ahead, the submachine gun held at the hip" id="aimhip">
-      <img src="img/aim-ads.jpg" width="1704" height="958" alt="The same street, looking over the gun's sights at the guard" id="aimads" class="up">
+      <img src="img/aim-hip.jpg" width="1704" height="958" alt="A sunny street in Marrakech, a guard ahead, the submachine gun held at the hip" id="aimhip" loading="lazy">
+      <img src="img/aim-ads.jpg" width="1704" height="958" alt="The same street, looking over the gun's sights at the guard" id="aimads" class="up" loading="lazy" aria-hidden="true">
     </div>
     <div class="aim-controls">
       <button type="button" id="aimbtn" aria-pressed="false">Aim</button>
-      <button type="button" id="scopebtn" aria-pressed="false">Scope</button>
     </div>
-    <figcaption>Marrakech: the Sterling at the hip, over its sights, and the Dragunov's scope.</figcaption>
+    <figcaption>Marrakech: the Sterling at the hip and over its sights.</figcaption>
   </figure>
 </section>
 
@@ -250,7 +271,7 @@ footer p:last-child { margin: 0; }
   <p>The game runs at your desktop's own resolution. A wider screen shows more of the world at the sides, while menus, health and ammo stay in proportion where you can see them. Choose a place and a screen shape.</p>
   <div class="wide-stage">
     <div class="wide-screen" id="widescreen" style="--ratio:1.7778">
-      <img id="wideimg" src="img/village-169.jpg" width="1704" height="958" alt="An Alpine village at night, seen from a balcony with a pistol in hand, on a 16:9 screen">
+      <img id="wideimg" src="img/village-169.jpg" width="1704" height="958" loading="lazy" alt="An Alpine village at night, seen from a balcony with a pistol in hand, on a 16:9 screen">
     </div>
   </div>
   <div class="wide-controls">
@@ -446,7 +467,7 @@ footer p:last-child { margin: 0; }
 <section class="beta" aria-labelledby="beta-h">
   <h2 id="beta-h">This is a beta</h2>
   <p>So far it has been set up and played on one PC only, with Windows 11 and an NVIDIA card. The story has not yet been played from start to finish, so keep more than one save. AMD and Intel graphics are untested. In the bonus mission some prop sounds and muzzle flashes are missing. If the setup fails on your PC, or Windows asks for a missing component, please report it.</p>
-  <h3>Found a problem?</h3>
+  <h3 id="report">Found a problem?</h3>
   <p><a href="https://github.com/ba3on/NOLF-Forever/issues">Report it on GitHub</a> or write to <a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>. These details help most:</p>
   <ul>
     <li>what happened, and in which mission</li>
@@ -459,6 +480,7 @@ footer p:last-child { margin: 0; }
 </main>
 
 <footer>
+  <p>Every release and the problem reports are on <a href="https://github.com/ba3on/NOLF-Forever">GitHub</a>.</p>
   <p>NOLF Forever is free and may not be sold.</p>
   <p>Screenshots show <cite>No One Lives Forever</cite> and its characters, which belong to their rights holders. They are shown here only to describe this add-on.</p>
   <p>Thanks to Elisha Riedlinger for <a href="https://github.com/elishacloud/dinputto8">dinputto8</a>, which makes the game's input work on modern Windows.</p>
@@ -470,17 +492,11 @@ footer p:last-child { margin: 0; }
   // or use the buttons, which also work with the keyboard.
   var frame = document.getElementById('aimframe');
   var aimBtn = document.getElementById('aimbtn');
-  var scopeBtn = document.getElementById('scopebtn');
-  var scope = document.createElement('img');
-  scope.src = 'img/aim-scope.jpg'; scope.width = 1704; scope.height = 958;
-  scope.alt = 'Looking through the Dragunov scope at the guard and a passer-by';
-  scope.id = 'aimscope'; scope.className = 'up'; scope.loading = 'lazy';
-  frame.appendChild(scope);
   function set(mode) {
     frame.classList.toggle('aiming', mode === 'aim');
-    frame.classList.toggle('scoping', mode === 'scope');
+    document.getElementById('aimhip').setAttribute('aria-hidden', mode !== '');
+    document.getElementById('aimads').setAttribute('aria-hidden', mode !== 'aim');
     aimBtn.setAttribute('aria-pressed', mode === 'aim');
-    scopeBtn.setAttribute('aria-pressed', mode === 'scope');
   }
   var held = false;
   frame.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -492,7 +508,6 @@ footer p:last-child { margin: 0; }
     frame.addEventListener(t, function () { if (held) { held = false; set(''); } });
   });
   aimBtn.addEventListener('click', function () { set(aimBtn.getAttribute('aria-pressed') === 'true' ? '' : 'aim'); });
-  scopeBtn.addEventListener('click', function () { set(scopeBtn.getAttribute('aria-pressed') === 'true' ? '' : 'scope'); });
 
   // Widescreen: real screenshots per place and screen shape.
   var box = document.getElementById('widescreen');
