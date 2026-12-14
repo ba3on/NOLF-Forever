@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOLF Forever: No One Lives Forever, playing like a game made today</title>
+<meta name="claude:search" content="Project page for NOLF Forever, a free add-on for the 2000 spy shooter No One Lives Forever. Visitors see real screenshots, hold the mouse button to aim down the sights, switch a scene between 4:3 and 32:9 screens and compare cutscene framing. A 1960s title-card look in aubergine, tangerine and mustard.">
+<meta name="description" content="Free add-on for your own copy of NOLF GOTY: widescreen up to 32:9, aiming down the sights, correct timing above 60 fps, modern controls. By Ba3on (ba3on.dev@gmail.com). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.">
+<meta property="og:title" content="NOLF Forever">
+<meta property="og:description" content="No One Lives Forever on today's PCs: widescreen, high frame rates, aiming down the sights. Free; needs your own copy of the game.">
+<meta property="og:image" content="https://ba3on.github.io/NOLF-Forever/img/hero-cate.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233a1036'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f0642b'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%233a1036'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --aubergine: #3a1036;
+  --aubergine-deep: #240a22;
+  --tangerine: #f0642b;
+  --mustard: #f5b82e;
+  --petrol: #0f5c63;
+  --petrol-deep: #083236;
+  --lilac: #f1edf6;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--lilac); color: var(--aubergine); font: 1.125rem/1.6 "Trebuchet MS", "Gill Sans", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--tangerine); outline-offset: 3px; }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 1.25rem; text-wrap: balance; }
+h3, .h3 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .4rem; }
+p { margin: 0 0 1rem; max-width: 64ch; }
+cite { font-style: italic; }
+code { font-size: .95em; overflow-wrap: anywhere; }
+figure { margin: 0; }
+figcaption { font-size: .95rem; opacity: .85; margin-top: .6rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: .55rem; padding-left: .25rem; max-width: 60ch; }
+li::marker { font-weight: bold; color: var(--tangerine); }
+.small { font-size: 1rem; opacity: .85; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--mustard); color: var(--aubergine-deep); padding: .5rem 1rem; z-index: 2; }
+.skip:focus { left: 1rem; }
+main > section { padding: clamp(3rem, 7vw, 6rem) var(--edge); }
+
+/* Hero: title card beside the free fall */
+.hero { background: var(--aubergine); color: #fff; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(2rem, 5vw, 4.5rem) var(--edge); overflow: hidden; }
+.hero h1 { margin: 0; line-height: 0; }
+.hero svg { width: min(100%, 36rem); height: auto; overflow: visible; }
+.lead { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; max-width: 34ch; margin: 1.75rem 0 1.5rem; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-bottom: 1.25rem; scroll-margin-top: 2rem; }
+.button { background: var(--mustard); color: var(--aubergine-deep); font-weight: bold; font-size: 1.2rem; text-decoration: none; padding: .8rem 1.5rem; }
+.button:hover { background: #fff; }
+.hero :focus-visible { outline-color: #fff; }
+.needs { font-size: 1rem; max-width: 46ch; }
+.notice { font-size: .9rem; opacity: .85; margin: 0; max-width: 56ch; }
+.hero-shot img { width: 100%; box-shadow: -1.5rem 1.5rem 0 var(--tangerine); }
+.hero-shot figcaption { padding-right: var(--edge); }
+.dot { animation: cross 1.4s cubic-bezier(.3, .1, .2, 1) both; }
+@keyframes cross { from { transform: translateX(-60rem); } }
+
+/* Three promises */
+.pitch { padding-bottom: 0 !important; }
+.pitch > p { font-size: clamp(1.15rem, 1.8vw, 1.35rem); max-width: 60ch; }
+.pillars { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+.pillars li { margin: 0; padding: 1rem 0 0; border-top: 4px solid var(--tangerine); }
+.pillars p { margin: 0; }
+
+/* Aim */
+.aim { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: start; }
+.try { font-weight: bold; }
+.aim-frame { position: relative; cursor: crosshair; user-select: none; -webkit-user-select: none; touch-action: manipulation; background: #000; }
+.aim-frame img { width: 100%; pointer-events: none; }
+.aim-frame .up { position: absolute; inset: 0; opacity: 0; transition: opacity .15s ease-out; }
+.aim-frame.aiming #aimads, .aim-frame.scoping #aimscope { opacity: 1; }
+.aim-controls { display: flex; gap: .75rem; margin-top: .75rem; }
+.aim-controls button { font: inherit; font-weight: bold; color: var(--aubergine); background: #fff; border: 2px solid var(--aubergine); padding: .45rem 1.2rem; cursor: pointer; }
+.aim-controls button[aria-pressed=true] { background: var(--aubergine); color: #fff; }
+
+/* Widescreen switcher */
+.wide { background: var(--aubergine-deep); color: #fff; }
+.wide-stage { display: grid; place-items: center; margin: 2rem 0 1.25rem; }
+.wide-screen { width: min(100%, calc(min(30rem, 56vw) * var(--ratio))); aspect-ratio: var(--ratio); background: #000; overflow: hidden; transition: width .5s cubic-bezier(.3, .1, .2, 1), aspect-ratio .5s cubic-bezier(.3, .1, .2, 1); outline: 2px solid #ffffff22; outline-offset: .6rem; }
+.wide-screen img { width: 100%; height: 100%; object-fit: cover; }
+.wide-controls { display: flex; flex-wrap: wrap; gap: 1rem 4rem; justify-content: center; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+legend { padding: 0; margin-bottom: .25rem; font-weight: bold; }
+label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; cursor: pointer; }
+input[type=radio] { width: 1.2rem; height: 1.2rem; accent-color: var(--tangerine); margin: 0; }
+.wide-note { text-align: center; font-weight: bold; color: var(--mustard); margin: 1rem auto; max-width: none; }
+.wide .small { margin: 0 auto; text-align: center; }
+.wide :focus-visible { outline-color: #fff; }
+
+/* Speed */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.facts p { font-size: 1.05rem; }
+.bars { margin-top: 1.25rem; }
+.bars figcaption { margin: 0 0 .5rem; font-weight: bold; opacity: 1; }
+.bar { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); align-items: center; gap: .75rem; margin-bottom: .4rem; font-size: .95rem; }
+.fill { display: block; width: calc(var(--v) * 1%); background: var(--aubergine); color: #fff; padding: .15rem .5rem; font-weight: bold; white-space: nowrap; }
+.bar.warn .fill { background: var(--tangerine); }
+.bar.good .fill { background: var(--petrol); }
+
+/* Cutscenes */
+.cut { background: var(--petrol); color: #fff; }
+.cut-pair figure, .aim-shot, .hero-shot { min-width: 0; }
+.cut-pair { display: grid; grid-template-columns: 1280fr 1706fr; gap: 1.5rem; margin-top: 2rem; align-items: start; }
+
+/* Gallery */
+.shots { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; }
+.shots li { margin: 0; padding: 0; max-width: none; }
+.shots a { display: block; text-decoration: none; }
+.shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.shots a:hover img { outline: 4px solid var(--tangerine); }
+
+/* Engine, fixes */
+.engine { background: var(--aubergine); color: #fff; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin-top: 2rem; max-width: 72rem; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 1.5rem; }
+.cols3 h3 { margin-top: .5rem; }
+.fixes li { font-size: 1.02rem; }
+
+/* Start */
+.start { background: var(--petrol-deep); color: #fff; }
+.start .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; max-width: 72rem; }
+.start li::marker { color: var(--mustard); }
+
+/* FAQ */
+details { border-top: 2px solid #3a103633; padding: .8rem 0; max-width: 60rem; }
+details:last-of-type { border-bottom: 2px solid #3a103633; }
+summary { cursor: pointer; font-weight: bold; font-size: 1.15rem; }
+details p { margin: .75rem 0 .25rem; }
+
+.beta h3 { margin-top: 2rem; }
+footer { background: var(--aubergine); color: #fff; padding: 3rem var(--edge); font-size: 1rem; }
+footer p:last-child { margin: 0; }
+
+@media (max-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-right: var(--edge); }
+  .hero-shot figcaption { padding-right: 0; }
+  .aim, .facts, .cols3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  .pillars, .two, .start .cols, .cut-pair { grid-template-columns: minmax(0, 1fr); }
+  .bar { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dot { animation: none; }
+  .wide-screen, .aim-frame .up { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#get">Skip to download</a>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>
+<svg viewBox="0 0 896 322" role="img" aria-label="NOLF Forever">
+      <g fill="#f5b82e">
+        <path d="M0 0h52l76 112V0h56v200h-52L56 88v112H0z"/>
+        <path d="M444 0h58v148h92v52H444z"/>
+        <path d="M630 0h170v52H688v30h92v50h-92v68h-58z"/>
+      </g>
+      <g class="dot">
+        <circle cx="314" cy="100" r="104" fill="#f0642b"/>
+        <circle cx="314" cy="100" r="42" fill="#3a1036"/>
+      </g>
+      <g fill="#fff" transform="translate(0 232)">
+        <path d="M0 0h78v24H27v15h43v23H27v28H0z"/>
+        <path fill-rule="evenodd" d="M135 0a45 45 0 1 1 0 90a45 45 0 1 1 0-90zm0 26a19 19 0 1 0 0 38a19 19 0 1 0 0-38z"/>
+        <path fill-rule="evenodd" d="M198 0h46a31 31 0 0 1 15 58l20 32h-31l-17-29h-6v29h-27zm27 22v19h17a9.500 9.500 0 0 0 0-19z"/>
+        <path d="M296 0h76v23h-49v11h43v22h-43v11h49v23h-76z"/>
+        <path d="M382 0h30l22 56 22-56h30l-38 90h-28z"/>
+        <path d="M498 0h76v23h-49v11h43v22h-43v11h49v23h-76z"/>
+        <path fill-rule="evenodd" d="M592 0h46a31 31 0 0 1 15 58l20 32h-31l-17-29h-6v29h-27zm27 22v19h17a9.500 9.500 0 0 0 0-19z"/>
+      </g>
+    </svg>
+    </h1>
+    <p class="lead">No One Lives Forever, the spy shooter from 2000, plays like a game made today: on your whole screen, at your monitor's frame rate, with modern aiming and controls.</p>
+    <div class="get" id="get">
+      <a class="button" href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.23/NOLF-Forever-beta-0.23.zip">Download beta 0.23</a>
+      <a href="https://github.com/ba3on/NOLF-Forever/releases">Release notes and checksum</a>
+    </div>
+    <p class="needs">Free, for Windows 10 and 11. You need your own copy of <cite>No One Lives Forever: Game of the Year Edition</cite> (English) installed. Your installation stays untouched.</p>
+    <p class="notice">A free add-on made by Ba3on (<a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.</p>
+  </div>
+  <figure class="hero-shot">
+    <img src="img/hero-cate.jpg" width="1704" height="958" alt="Cate Archer in a red and white racing suit, pistol raised, in a hotel room" fetchpriority="high">
+    <figcaption>Cate Archer in a cutscene, framed for a 16:9 screen.</figcaption>
+  </figure>
+</header>
+
+<main>
+
+<section class="pitch">
+  <p>NOLF Forever keeps the game as Monolith made it: the levels, the jokes, the music, Cate Archer. It changes how it feels to play and makes it run properly on today's PCs, which the old engine was never built for.</p>
+  <ul class="pillars">
+    <li><h2 class="h3">Feels modern</h2><p>Aim down the sights, raw mouse input, today's keys.</p></li>
+    <li><h2 class="h3">Runs right</h2><p>Correct timing at 120 frames per second and beyond.</p></li>
+    <li><h2 class="h3">Fills your screen</h2><p>Your desktop's resolution, from 4:3 to 32:9.</p></li>
+  </ul>
+</section>
+
+<section class="aim" aria-labelledby="aim-h">
+  <div class="aim-text">
+    <h2 id="aim-h">Raise the gun to your eye</h2>
+    <p>Hold the right mouse button and the gun comes up to the sights. The original game only had scopes. Now every gun can be aimed this way, with its front and rear sight lined up.</p>
+    <ul>
+      <li>Breathing sway drops while you aim, and recoil kicks less.</li>
+      <li>While you aim you walk, quietly, even with "Always run" on.</li>
+      <li>Scopes open in 0.2 seconds instead of half a second, and the mouse wheel zooms them.</li>
+    </ul>
+    <p class="try">Try it: hold the right mouse button on the picture, or touch and hold it, or use the buttons below.</p>
+  </div>
+  <figure class="aim-shot">
+    <div class="aim-frame" id="aimframe">
+      <img src="img/aim-hip.jpg" width="1704" height="958" alt="A sunny street in Marrakech, a guard ahead, the submachine gun held at the hip" id="aimhip">
+      <img src="img/aim-ads.jpg" width="1704" height="958" alt="The same street, looking over the gun's sights at the guard" id="aimads" class="up">
+    </div>
+    <div class="aim-controls">
+      <button type="button" id="aimbtn" aria-pressed="false">Aim</button>
+      <button type="button" id="scopebtn" aria-pressed="false">Scope</button>
+    </div>
+    <figcaption>Marrakech: the Sterling at the hip, over its sights, and the Dragunov's scope.</figcaption>
+  </figure>
+</section>
+
+<section class="wide" aria-labelledby="wide-h">
+  <h2 id="wide-h">Your whole screen</h2>
+  <p>The game runs at your desktop's own resolution. A wider screen shows more of the world at the sides, while menus, health and ammo stay in proportion where you can see them. Choose a place and a screen shape.</p>
+  <div class="wide-stage">
+    <div class="wide-screen" id="widescreen" style="--ratio:1.7778">
+      <img id="wideimg" src="img/village-169.jpg" width="1704" height="958" alt="An Alpine village at night, seen from a balcony with a pistol in hand, on a 16:9 screen">
+    </div>
+  </div>
+  <div class="wide-controls">
+    <fieldset>
+      <legend>Place</legend>
+      <label><input type="radio" name="scene" value="village" checked> Alpine village</label>
+      <label><input type="radio" name="scene" value="fall"> Free fall</label>
+      <label><input type="radio" name="scene" value="station"> Space station</label>
+      <label><input type="radio" name="scene" value="garden"> Dumas gardens</label>
+    </fieldset>
+    <fieldset>
+      <legend>Screen</legend>
+      <label><input type="radio" name="shape" value="43"> 4:3</label>
+      <label><input type="radio" name="shape" value="169" checked> 16:9</label>
+      <label><input type="radio" name="shape" value="219"> 21:9</label>
+      <label><input type="radio" name="shape" value="329"> 32:9</label>
+    </fieldset>
+  </div>
+  <p class="wide-note" id="widenote" aria-live="polite">16:9: 106 degrees across.</p>
+  <p class="small">All four are real screenshots of the same spot. The field of view is the original 90 degrees, measured across a 4:3 picture as the game counts it. Options &gt; Display &amp; HUD raises it to 105 if you want to see even more.</p>
+</section>
+
+<section class="speed" aria-labelledby="speed-h">
+  <h2 id="speed-h">Above 60 frames per second, nothing breaks</h2>
+  <p>On a modern PC the old engine runs at well over 100 frames per second, and that broke the game in ways that are easy to miss. The usual advice is to lock the game at 60. NOLF Forever fixes the causes instead, so you can play at your monitor's refresh rate.</p>
+
+  <div class="facts">
+    <article>
+      <h3>The game clock</h3>
+      <p>The engine counts every frame as at least a hundredth of a second. Above 100 frames per second the whole game speeds up: at 120 it runs 1.2 times too fast. Guards, doors and cutscene cameras hurry, and spoken lines start before the last one has ended. We measured 63.5 seconds of game time in 52.9 real seconds.</p>
+      <figure class="bars" aria-label="Guards' walking speed, in units per real second">
+        <figcaption>A guard's walking speed (units per second)</figcaption>
+        <div class="bar"><span class="label">Original, 60 fps</span><span class="fill" style="--v:70">70</span></div>
+        <div class="bar warn"><span class="label">Original, 120 fps</span><span class="fill" style="--v:83">83</span></div>
+        <div class="bar good"><span class="label">NOLF Forever, 120 fps</span><span class="fill" style="--v:70">70</span></div>
+      </figure>
+    </article>
+    <article>
+      <h3>The mouse</h3>
+      <p>The engine smooths mouse movement with a Windows clock that only ticks every 16 milliseconds. In a test of the engine's own routine at 120 frames per second, the view stood still in nearly half of all frames and then jumped. NOLF Forever turns the view by exactly what the mouse moved, every frame, without smoothing or acceleration.</p>
+      <figure class="bars" aria-label="Frames in which the view follows the mouse">
+        <figcaption>Frames in which the view follows the mouse (test of the engine's routine, 120 fps)</figcaption>
+        <div class="bar warn"><span class="label">Original</span><span class="fill" style="--v:53">53 %</span></div>
+        <div class="bar good"><span class="label">NOLF Forever</span><span class="fill" style="--v:100">100 %</span></div>
+      </figure>
+    </article>
+    <article>
+      <h3>Enemies and music</h3>
+      <p>Guards ask to think again "in a hundredth of a second", which used to mean every frame. With correct timing at high frame rates they would think only every other frame and move at half speed. They now update every frame, whatever your frame rate. A test checks the rule from 30 to 999 frames per second.</p>
+    </article>
+  </div>
+</section>
+
+<section class="cut" aria-labelledby="cut-h">
+  <h2 id="cut-h">Cutscenes made for widescreen</h2>
+  <p>The cutscenes were framed for a 4:3 screen with black bars above and below. On a wide screen the original shows the edges of the sets. NOLF Forever frames every shot so that the part Monolith composed fills a 16:9 picture, with thinner bars and the subtitles inside them.</p>
+  <div class="cut-pair">
+    <figure class="cut-43">
+      <img src="img/cut-43.jpg" width="1280" height="960" alt="Cate in her orange dress with a headset, on a 4:3 screen with wide black bars" loading="lazy">
+      <figcaption>As composed, on a 4:3 screen</figcaption>
+    </figure>
+    <figure class="cut-169">
+      <img src="img/cut-169.jpg" width="1704" height="958" alt="The same moment on a 16:9 screen: larger, with thin bars" loading="lazy">
+      <figcaption>NOLF Forever on a 16:9 screen of the same height</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="gallery" aria-labelledby="gal-h">
+  <h2 id="gal-h">Back on the job</h2>
+  <p>Some of the places Cate's assignments take her. Every picture is from NOLF Forever on this beta's test PC, two of them from cutscenes.</p>
+  <ul class="shots">
+    <li><figure><img src="img/g-m03s02.jpg" width="960" height="540" alt="Free fall without a parachute, chasing the man below" loading="lazy"><figcaption>Free fall without a parachute, chasing the man below</figcaption></figure></li>
+    <li><figure><img src="img/g-cate-window.jpg" width="960" height="540" alt="Cate looks out over Marrakech in a cutscene" loading="lazy"><figcaption>Cate looks out over Marrakech in a cutscene</figcaption></figure></li>
+    <li><figure><img src="img/g-m11s01.jpg" width="960" height="540" alt="A space station in orbit, with the Revolver" loading="lazy"><figcaption>A space station in orbit, with the Revolver</figcaption></figure></li>
+    <li><figure><img src="img/g-m11s02.jpg" width="960" height="540" alt="The station counts down to its self-destruct" loading="lazy"><figcaption>The station counts down to its self-destruct</figcaption></figure></li>
+    <li><figure><img src="img/g-m08s02.jpg" width="960" height="540" alt="A firefight past a yellow lift" loading="lazy"><figcaption>A firefight past a yellow lift</figcaption></figure></li>
+    <li><figure><img src="img/g-m04s02.jpg" width="960" height="540" alt="A nightclub washroom with a golden door" loading="lazy"><figcaption>A nightclub washroom with a golden door</figcaption></figure></li>
+    <li><figure><img src="img/g-m07s02.jpg" width="960" height="540" alt="The Dumas factory yard" loading="lazy"><figcaption>The Dumas factory yard</figcaption></figure></li>
+    <li><figure><img src="img/g-m15s02.jpg" width="960" height="540" alt="A village cemetery" loading="lazy"><figcaption>A village cemetery</figcaption></figure></li>
+    <li><figure><img src="img/g-m13s01.jpg" width="960" height="540" alt="A cable car above the snow" loading="lazy"><figcaption>A cable car above the snow</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="engine" aria-labelledby="eng-h">
+  <h2 id="eng-h">What the engine could already do</h2>
+  <p>LithTech, the game's engine, had more in it than the game's menus showed. NOLF Forever switches these on for you.</p>
+  <div class="two">
+    <div><h3>A borderless window</h3><p>The renderer has its own window mode. The game fills your screen without a frame, and Alt+Tab is instant. The mouse stays free while another window is in front.</p></div>
+    <div><h3>Sharp textures at an angle</h3><p>16× anisotropic filtering, which no menu offered, keeps floors and walls sharp into the distance. 32-bit textures, which were off by default, give smoother colours.</p></div>
+    <div><h3>Best quality, always</h3><p>Every graphics setting is set to its best at each start, so the game can't fall back to a low preset. Nothing to set up.</p></div>
+    <div><h3>Smooth text from your own files</h3><p>The game's letters are redrawn at your screen's size from the fonts in your own copy. They stay crisp at 1440p and 4K and keep their look.</p></div>
+  </div>
+</section>
+
+<section class="fixes" aria-labelledby="fix-h">
+  <h2 id="fix-h">Also fixed and improved</h2>
+  <div class="cols3">
+    <div>
+      <h3>Controls</h3>
+      <ul>
+        <li>Keys as in today's shooters: WASD, E to use, R to reload, F for the flashlight, Q for the last weapon.</li>
+        <li>Walk, duck and aim can be held or switched on and off.</li>
+        <li>Mouse sensitivity from 1 to 100, in steps a tenth the size of Counter-Strike's.</li>
+        <li>Picking a weapon with the wheel takes it after half a second. Before, the chooser closed after three seconds and nothing happened.</li>
+        <li>Each gun keeps the ammunition you chose for it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Stealth and sound</h3>
+      <ul>
+        <li>Walking is quiet again. With "Always run" on, the original told guards you were running even while you walked, and running steps are twice as loud.</li>
+        <li>Spoken lines play to the end instead of being cut off.</li>
+      </ul>
+      <h3>Picture</h3>
+      <ul>
+        <li>Field of view from the original 90 up to 105 degrees. Guns keep their shape at any setting.</li>
+        <li>Intro movies keep their shape, fitted to the screen's height.</li>
+        <li>Menus keep their proportions, with the 3D objects in place.</li>
+        <li>Scopes fill the whole screen with black outside the lens.</li>
+        <li>Optional sharper textures: download Akven's free NOLF ESRGAN Upscale Pack from ModDB, and the starter sets it up. Switch between off, x2 and x4 in Display &amp; HUD; the game restarts by itself.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Setup</h3>
+      <ul>
+        <li>One double-click: the starter finds your installation, checks it and sets up its own copy, showing each step.</li>
+        <li>Your original installation and saves are never changed.</li>
+        <li>On laptops with two graphics chips it picks the fast one.</li>
+        <li>To remove NOLF Forever, delete its folder.</li>
+      </ul>
+      <h3>Menus and saves</h3>
+      <ul>
+        <li>When your objectives change, the game saves a checkpoint by itself as soon as you are safe. It is under Load game, "Last checkpoint".</li>
+        <li>Continue, New game and Load game are on the first screen.</li>
+        <li>Options are grouped as in today's shooters: Gameplay, Display &amp; HUD, Sound, Controls.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="start" aria-labelledby="start-h">
+  <h2 id="start-h">Get started</h2>
+  <div class="cols">
+    <div>
+      <h3>You need</h3>
+      <ul>
+        <li>Your own copy of <cite>No One Lives Forever: Game of the Year Edition</cite>, in English, patched (v1.003) and installed. The game is not sold in today's stores, so NOLF Forever works with the copy you already have.</li>
+        <li>Windows 10 or 11</li>
+        <li>About 1.2 GB of free space</li>
+      </ul>
+      <p>NOLF Forever contains none of the game's files. Other languages, the first edition and multiplayer are not supported.</p>
+    </div>
+    <div>
+      <h3>Then</h3>
+      <ol>
+        <li><a href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.23/NOLF-Forever-beta-0.23.zip">Download the zip</a> and unpack it wherever you like, but not in "Program Files".</li>
+        <li>Double-click <code>NOLF Forever.exe</code>. The first start takes about a minute: it finds your game, copies it into the folder and starts it.</li>
+        <li>If Windows says it protected your PC, that is because the program is new and not signed. Click "More info", then "Run anyway".</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <details>
+    <summary>Is this a remake?</summary>
+    <p>No. It is the original game, with its art, levels and story, running on rebuilt game code. What changes is how it plays and how it runs on today's PCs.</p>
+  </details>
+  <details>
+    <summary>Do my old saves work?</summary>
+    <p>They are not copied automatically, because loading them has not been tested. To try one anyway, copy it from the <code>Save</code> folder of your installation into <code>NOLF Forever\game\Save</code>.</p>
+  </details>
+  <details>
+    <summary>How is this different from NOLF Modernizer?</summary>
+    <p>NOLF Modernizer is a long-standing community patch that also covers multiplayer. It offers a lock at 60 frames per second, and its comments advise keeping it on, because cutscenes and enemies misbehave above that. NOLF Forever fixes those timing problems in the code, adds aiming down the sights, and sets itself up in its own folder. It is for single player only, and the two can't be combined.</p>
+  </details>
+  <details>
+    <summary>My PC is slower. Can I lower the graphics?</summary>
+    <p>Add the line <code>"RemasterBestQuality" "0"</code> to <code>game\autoexec.cfg</code>; the game then uses the values in that file.</p>
+  </details>
+  <details>
+    <summary>I prefer the old full screen.</summary>
+    <p>Add <code>-fullscreen</code> to a shortcut to <code>NOLF Forever.exe</code>.</p>
+  </details>
+  <details>
+    <summary>Why is the source code not published?</summary>
+    <p>Most of it is Monolith's game code, released for modders under a licence that allows free add-ons like this one but forbids passing the code itself on. The parts written for NOLF Forever could be published separately later.</p>
+  </details>
+</section>
+
+<section class="beta" aria-labelledby="beta-h">
+  <h2 id="beta-h">This is a beta</h2>
+  <p>So far it has been set up and played on one PC only, with Windows 11 and an NVIDIA card. The story has not yet been played from start to finish, so keep more than one save. AMD and Intel graphics are untested. In the bonus mission some prop sounds and muzzle flashes are missing. If the setup fails on your PC, or Windows asks for a missing component, please report it.</p>
+  <h3>Found a problem?</h3>
+  <p><a href="https://github.com/ba3on/NOLF-Forever/issues">Report it on GitHub</a> or write to <a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>. These details help most:</p>
+  <ul>
+    <li>what happened, and in which mission</li>
+    <li>your graphics card, Windows version and screen resolution</li>
+    <li>the version shown under Options &gt; About</li>
+    <li>the file <code>starter.log</code>, if the game does not start</li>
+  </ul>
+  <p>Before you post <code>starter.log</code> publicly, remove your Windows user name from it if it is in there. Please don't upload game files or saves.</p>
+</section>
+</main>
+
+<footer>
+  <p>NOLF Forever is free and may not be sold.</p>
+  <p>Screenshots show <cite>No One Lives Forever</cite> and its characters, which belong to their rights holders. They are shown here only to describe this add-on.</p>
+  <p>Thanks to Elisha Riedlinger for <a href="https://github.com/elishacloud/dinputto8">dinputto8</a>, which makes the game's input work on modern Windows.</p>
+</footer>
+
+<script>
+(function () {
+  // Aim: hold the right (or left) mouse button or a finger on the picture,
+  // or use the buttons, which also work with the keyboard.
+  var frame = document.getElementById('aimframe');
+  var aimBtn = document.getElementById('aimbtn');
+  var scopeBtn = document.getElementById('scopebtn');
+  var scope = document.createElement('img');
+  scope.src = 'img/aim-scope.jpg'; scope.width = 1704; scope.height = 958;
+  scope.alt = 'Looking through the Dragunov scope at the guard and a passer-by';
+  scope.id = 'aimscope'; scope.className = 'up'; scope.loading = 'lazy';
+  frame.appendChild(scope);
+  function set(mode) {
+    frame.classList.toggle('aiming', mode === 'aim');
+    frame.classList.toggle('scoping', mode === 'scope');
+    aimBtn.setAttribute('aria-pressed', mode === 'aim');
+    scopeBtn.setAttribute('aria-pressed', mode === 'scope');
+  }
+  var held = false;
+  frame.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  frame.addEventListener('pointerdown', function (e) {
+    held = true; set('aim');
+    if (frame.setPointerCapture) frame.setPointerCapture(e.pointerId);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) {
+    frame.addEventListener(t, function () { if (held) { held = false; set(''); } });
+  });
+  aimBtn.addEventListener('click', function () { set(aimBtn.getAttribute('aria-pressed') === 'true' ? '' : 'aim'); });
+  scopeBtn.addEventListener('click', function () { set(scopeBtn.getAttribute('aria-pressed') === 'true' ? '' : 'scope'); });
+
+  // Widescreen: real screenshots per place and screen shape.
+  var box = document.getElementById('widescreen');
+  var img = document.getElementById('wideimg');
+  var note = document.getElementById('widenote');
+  var ratio = { '43': 4 / 3, '169': 16 / 9, '219': 2240 / 960, '329': 32 / 9 };
+  var size = { '43': [1280, 960], '169': [1704, 958], '219': [1920, 822], '329': [1920, 539] };
+  var text = { '43': '4:3: 90 degrees across, as in 2000.', '169': '16:9: 106 degrees across.', '219': '21:9: 121 degrees across.', '329': '32:9: 139 degrees across.' };
+  var names = { village: 'An Alpine village at night, seen from a balcony with a pistol in hand', fall: 'Free fall over the coast, looking down', station: 'Inside the space station, pistol in hand', garden: 'The sunny gardens of the Dumas estate, pistol in hand' };
+  function pick(n) { return document.querySelector('input[name=' + n + ']:checked').value; }
+  function show() {
+    var scene = pick('scene'), shape = pick('shape');
+    img.src = 'img/' + scene + '-' + shape + '.jpg';
+    img.width = size[shape][0]; img.height = size[shape][1];
+    img.alt = names[scene] + ', on a ' + { '43': '4:3', '169': '16:9', '219': '21:9', '329': '32:9' }[shape] + ' screen';
+    box.style.setProperty('--ratio', ratio[shape]);
+    note.textContent = text[shape];
+  }
+  document.querySelectorAll('.wide input').forEach(function (r) { r.addEventListener('change', show); });
+  // Start with the shape closest to the visitor's own screen.
+  var own = window.screen.width / window.screen.height;
+  if (own > 1.2) {
+    var best = '169';
+    Object.keys(ratio).forEach(function (k) { if (Math.abs(ratio[k] - own) < Math.abs(ratio[best] - own)) best = k; });
+    document.querySelector('input[name=shape][value="' + best + '"]').checked = true;
+  }
+  show();
+  // Load the other pictures when the visitor first reaches for the switches,
+  // so switching is instant without loading 3 MB for everyone.
+  var warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    ['village', 'fall', 'station', 'garden'].forEach(function (s) {
+      Object.keys(ratio).forEach(function (k) { new Image().src = 'img/' + s + '-' + k + '.jpg'; });
+    });
+  }
+  document.querySelector('.wide-controls').addEventListener('pointerenter', warm);
+  document.querySelector('.wide-controls').addEventListener('focusin', warm);
+  document.querySelector('.wide-controls').addEventListener('touchstart', warm, { passive: true });
+  frame.addEventListener('pointerenter', function () { new Image().src = 'img/aim-ads.jpg'; });
+})();
+</script>
+</body>
+</html>
