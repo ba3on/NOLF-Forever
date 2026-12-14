@@ -68,6 +68,12 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .pillars li { margin: 0; padding: 1rem 0 0; border-top: 4px solid var(--tangerine); }
 .pillars p { margin: 0; }
 
+/* A personal word */
+.why { padding-bottom: 0 !important; }
+.why-text { border-left: 4px solid var(--mustard); padding-left: clamp(1rem, 3vw, 2rem); max-width: 64ch; }
+.why-text p { font-size: clamp(1.1rem, 1.6vw, 1.25rem); }
+.why-sign { font-style: italic; margin: 0; }
+
 /* Aim */
 .aim { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: start; }
 .try { font-weight: bold; }
@@ -205,6 +211,16 @@ footer p:last-child { margin: 0; }
   </ul>
 </section>
 
+<section class="why" aria-labelledby="why-h">
+  <h2 id="why-h">Why I made this</h2>
+  <div class="why-text">
+    <p>I grew up with No One Lives Forever, and for a long time it was my favourite game. A spy story full of 1960s style, and a design that was top notch for its time: it was a real blast.</p>
+    <p>NOLF Forever is my tribute to that feeling. I don't want to lose the game's character. I want to bring it to today's PCs with the comforts we're used to now, and give it a fresh coat that you can see and feel.</p>
+    <p>And it should be there for anyone who wants to play it again, without knowing how to patch old game files. That's why the starter does all the work: it finds your game, sets it up and starts it.</p>
+    <p class="why-sign">Ba3on</p>
+  </div>
+</section>
+
 <section class="aim" aria-labelledby="aim-h">
   <div class="aim-text">
     <h2 id="aim-h">Raise the gun to your eye</h2>
@@ -309,7 +325,7 @@ footer p:last-child { margin: 0; }
   <ul class="shots">
     <li><figure><img src="img/g-m03s02.jpg" width="960" height="540" alt="Free fall without a parachute, chasing the man below" loading="lazy"><figcaption>Free fall without a parachute, chasing the man below</figcaption></figure></li>
     <li><figure><img src="img/g-cate-window.jpg" width="960" height="540" alt="Cate looks out over Marrakech in a cutscene" loading="lazy"><figcaption>Cate looks out over Marrakech in a cutscene</figcaption></figure></li>
-    <li><figure><img src="img/g-m11s01.jpg" width="960" height="540" alt="A space station in orbit, with the Revolver" loading="lazy"><figcaption>A space station in orbit, with the Revolver</figcaption></figure></li>
+    <li><figure><img src="img/g-m11s01.jpg" width="960" height="540" alt="An astronaut in a red space suit aboard a station, Earth in the window behind him" loading="lazy"><figcaption>Aboard the space station, Earth outside the window</figcaption></figure></li>
     <li><figure><img src="img/g-m11s02.jpg" width="960" height="540" alt="The station counts down to its self-destruct" loading="lazy"><figcaption>The station counts down to its self-destruct</figcaption></figure></li>
     <li><figure><img src="img/g-m08s02.jpg" width="960" height="540" alt="A firefight past a yellow lift" loading="lazy"><figcaption>A firefight past a yellow lift</figcaption></figure></li>
     <li><figure><img src="img/g-m04s02.jpg" width="960" height="540" alt="A nightclub washroom with a golden door" loading="lazy"><figcaption>A nightclub washroom with a golden door</figcaption></figure></li>
