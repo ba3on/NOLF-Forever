@@ -6,7 +6,7 @@ Made by Ba3on (ba3on.dev@gmail.com).
 
 **[Project page and download](https://ba3on.github.io/NOLF-Forever/)**
 
-> This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.
+> This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries. Not affiliated with or endorsed by Warner Bros., Activision, 20th Century Studios, NVIDIA, AMD, Intel or Microsoft. Trademarks belong to their owners.
 
 **You need your own copy of the game.** NOLF Forever contains none of the game's files and does nothing without them. Please don't ask here where to get the game.
 
@@ -22,7 +22,7 @@ Made by Ba3on (ba3on.dev@gmail.com).
 - **Checkpoints and a modern menu.** When your objectives change, the game saves a checkpoint by itself as soon as you are safe. Continue, New game and Load game are on the first screen, and the options are grouped by topic.
 - **Fixes** such as quiet walking with "Always run" on, a weapon chooser that works, ammo types remembered per gun, and menu and HUD fixes.
 - **Hidden engine features switched on:** a borderless window with instant Alt+Tab, 16x anisotropic filtering and 32-bit textures, with the best graphics settings always on.
-- **Your installation stays as it is.** NOLF Forever works on its own copy of the game in its own folder. To remove it, delete the folder.
+- **Your installation stays as it is.** NOLF Forever works on its own copy of the game in its own folder. To remove it, delete the folder. On PCs with two graphics chips, one Windows graphics setting stays behind.
 
 ## What you need
 
@@ -40,7 +40,7 @@ Other languages, the original non-GOTY version and multiplayer are not supported
 
 The first start finds your game, copies it and sets everything up. Later starts go straight into the game.
 
-Windows may say it "protected your PC", because the program is new and not signed. To start it anyway, click *More info*, then *Run anyway*. You can compare the zip's SHA-256 with the one in the release notes first.
+Windows may say it "protected your PC", because the program is new and not signed. Compare the zip's SHA-256 with the one in the release notes first, then click *More info* and *Run anyway*.
 
 ## This is a beta
 
@@ -63,6 +63,6 @@ Please don't upload game files or saves to an issue.
 
 ## Good to know
 
-- NOLF Forever is free and may not be sold.
-- The source code is not published: most of it is Monolith's game code, released for modders under a licence that allows free add-ons like this one but forbids passing the code itself on. The parts written for NOLF Forever could be published separately later.
+- NOLF Forever is free and may not be sold. Provided as is, without warranty. Use at your own risk, as far as the law allows.
+- The source code is not published: most of it is Monolith's game code, released for modders under a licence that allows free add-ons under certain conditions but forbids passing the code itself on. The parts written for NOLF Forever could be published separately later.
 - Thanks to Elisha Riedlinger for [dinputto8](https://github.com/elishacloud/dinputto8), which makes the game's input work on modern Windows. Its licence is in the package.
