@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOLF Forever: No One Lives Forever, playing like a game made today</title>
-<meta name="claude:search" content="Project page for NOLF Forever, a free add-on for the 2000 spy shooter No One Lives Forever. Visitors see real screenshots, hold the mouse button to aim down the sights, switch a scene between 4:3 and 32:9 screens and compare cutscene framing. A 1960s title-card look in aubergine, tangerine and mustard.">
-<meta name="description" content="Free add-on for your own copy of NOLF GOTY: widescreen up to 32:9, aiming down the sights, correct timing above 60 fps, modern controls. By Ba3on (ba3on.dev@gmail.com). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.">
+<meta name="claude:search" content="Project page for NOLF Forever, a free add-on for the 2000 spy shooter No One Lives Forever. Visitors pull a line between the 2000 original and the new DirectX 12 renderer, hold the mouse button to aim down the sights, switch a scene between 4:3 and 32:9 screens and compare cutscene framing. A 1960s title-card look in aubergine, tangerine and mustard.">
+<meta name="description" content="Free add-on for your own copy of NOLF GOTY: a modern DirectX 12 renderer that keeps gaining features, widescreen up to 32:9, aiming down the sights, correct timing above 60 fps, modern controls. By Ba3on (ba3on.dev@gmail.com). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.">
 <link rel="canonical" href="https://ba3on.github.io/NOLF-Forever/">
 <meta name="theme-color" content="#3a1036">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ba3on.github.io/NOLF-Forever/">
 <meta property="og:site_name" content="NOLF Forever">
 <meta property="og:title" content="NOLF Forever">
-<meta property="og:description" content="No One Lives Forever on today's PCs: widescreen, high frame rates, aiming down the sights. Free; needs your own copy of the game.">
+<meta property="og:description" content="The 1960s spy classic on a modern DirectX 12 renderer: widescreen up to 32:9, high frame rates, aiming down the sights. Free; needs your own copy of the game.">
 <meta property="og:image" content="https://ba3on.github.io/NOLF-Forever/img/hero-cate.jpg">
 <meta property="og:image:width" content="1704">
 <meta property="og:image:height" content="958">
@@ -60,6 +60,7 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .hero { background: var(--aubergine); color: #fff; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 4.5rem) var(--pad); overflow: hidden; }
 .hero h1 { margin: 0; line-height: 0; }
 .hero svg { width: min(100%, 36rem); height: auto; overflow: visible; }
+.tagline { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; font-weight: bold; color: var(--mustard); margin: 1.75rem 0 0; max-width: 20ch; text-wrap: balance; }
 .lead { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; max-width: 34ch; margin: 1.75rem 0 1.5rem; }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-bottom: 1.25rem; scroll-margin-top: 2rem; }
 .button { background: var(--mustard); color: var(--aubergine-deep); font-weight: bold; font-size: 1.2rem; text-decoration: none; padding: .8rem 1.5rem; }
@@ -75,18 +76,46 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .dot { animation: cross 1.4s cubic-bezier(.3, .1, .2, 1) both; }
 @keyframes cross { from { transform: translateX(-60rem); } }
 
-/* Three promises */
-.pitch { padding-bottom: 0 !important; }
-.pitch > p { font-size: clamp(1.15rem, 1.8vw, 1.35rem); max-width: 60ch; }
-.pillars { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 3rem; }
-.pillars li { margin: 0; padding: 1rem 0 0; border-top: 4px solid var(--tangerine); }
-.pillars p { margin: 0; }
-
 /* A personal word */
-.why { padding-bottom: 0 !important; }
 .why-text { border-left: 4px solid var(--mustard); padding-left: clamp(1rem, 3vw, 2rem); max-width: 64ch; }
 .why-text p { font-size: clamp(1.1rem, 1.6vw, 1.25rem); }
 .why-sign { font-style: italic; margin: 0; }
+.tip { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; }
+.tip p { margin: 0; max-width: 46ch; }
+.tip a { border: 2px solid currentColor; color: inherit; font-weight: bold; text-decoration: none; padding: .6rem 1.2rem; }
+.tip a:hover { background: var(--mustard); border-color: var(--mustard); color: var(--aubergine-deep); }
+
+/* Renderer: one moment, the original on the left of the line and ours on the right */
+.renderer { background: var(--aubergine-deep); color: #fff; }
+.renderer > p { font-size: clamp(1.15rem, 1.8vw, 1.35rem); max-width: 60ch; }
+.renderer :focus-visible { outline-color: #fff; }
+.scenes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
+.scenes button { font: inherit; font-size: 1rem; font-weight: bold; color: #fff; background: transparent; border: 2px solid #fff6; padding: .4rem 1rem; cursor: pointer; }
+.scenes button:hover { border-color: #fff; }
+.scenes button[aria-pressed=true] { background: #fff; border-color: #fff; color: var(--aubergine-deep); }
+.slider { --pos: 50%; position: relative; margin: 1rem 0 .6rem; background: #000; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; }
+.slider img { width: 100%; pointer-events: none; }
+.slider .ours { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+.slider .line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--mustard); pointer-events: none; }
+.slider .knob { position: absolute; top: 50%; left: var(--pos); width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; border-radius: 50%; background: var(--mustard); pointer-events: none; display: grid; place-items: center; color: var(--aubergine-deep); font-weight: bold; font-size: 1.2rem; }
+.slider .tag { position: absolute; top: 1rem; padding: .25rem .7rem; font-weight: bold; font-size: .95rem; pointer-events: none; }
+.slider .tag.left { left: 1rem; background: #000c; color: #fff; }
+.slider .tag.right { right: 1rem; background: var(--mustard); color: var(--aubergine-deep); }
+.slider input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.slider:has(input:focus-visible) .knob { outline: 3px solid #fff; outline-offset: 3px; }
+.renderer figcaption { font-size: 1.15rem; opacity: 1; margin-top: 1rem; }
+.renderer figcaption p { margin: 0; }
+.renderer .how { font-size: .95rem; opacity: .85; margin: .4rem 0 0; max-width: 80ch; }
+.renderer .two h3 { margin-top: 0; }
+.renderer li::marker { color: var(--mustard); }
+.renderer .card { font-size: 1rem; opacity: .85; margin: 2rem 0 0; max-width: 72ch; }
+
+/* The last word before the install steps: the download again */
+.call { background: var(--tangerine); color: var(--aubergine-deep); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.call h2 { margin: 0; max-width: 18ch; }
+.call p { margin: .5rem 0 0; max-width: 46ch; }
+.call .button { background: var(--aubergine-deep); color: #fff; }
+.call .button:hover { background: var(--aubergine); }
 
 /* Aim */
 .aim { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: start; }
@@ -114,7 +143,7 @@ input[type=radio] { width: 1.2rem; height: 1.2rem; accent-color: var(--tangerine
 .wide :focus-visible { outline-color: #fff; }
 
 /* Speed */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
 .facts p { font-size: 1.05rem; }
 .bars { margin-top: 1.25rem; }
 .bars figcaption { margin: 0 0 .5rem; font-weight: bold; opacity: 1; }
@@ -135,8 +164,8 @@ input[type=radio] { width: 1.2rem; height: 1.2rem; accent-color: var(--tangerine
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .shots a:hover img { outline: 4px solid var(--tangerine); }
 
-/* Engine, fixes */
-.engine { background: var(--aubergine); color: #fff; }
+/* Two and three columns */
+.fixes { background: var(--aubergine); color: #fff; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin-top: 2rem; max-width: 72rem; }
 .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 1.5rem; }
 .cols3 h3 { margin-top: .5rem; }
@@ -162,7 +191,7 @@ footer p:last-child { margin: 0; }
   .aim, .facts, .cols3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 44rem) {
-  .pillars, .two, .start .cols, .cut-pair { grid-template-columns: minmax(0, 1fr); }
+  .two, .start .cols, .cut-pair { grid-template-columns: minmax(0, 1fr); }
   .bar { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .wide-controls { justify-content: flex-start; }
 }
@@ -201,9 +230,10 @@ footer p:last-child { margin: 0; }
       </g>
     </svg>
     </h1>
-    <p class="lead">No One Lives Forever, the spy shooter from 2000, plays like a game made today: on your whole screen, at your monitor's frame rate, with modern aiming and controls.</p>
+    <p class="tagline">The spy is back on duty.</p>
+    <p class="lead">No One Lives Forever, the 1960s spy shooter from 2000, now runs on a modern DirectX&nbsp;12 renderer that keeps gaining features. On your whole screen, at your monitor's frame rate, with today's aiming and controls.</p>
     <div class="get" id="get">
-      <a class="button" href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.23/NOLF-Forever-beta-0.23.zip">Download beta 0.23</a>
+      <a class="button" href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.30/NOLF-Forever-beta-0.30.zip">Download beta 0.30</a>
       <a href="https://github.com/ba3on/NOLF-Forever/releases">Release notes and checksum</a>
     </div>
     <nav aria-label="On this page">
@@ -224,35 +254,61 @@ footer p:last-child { margin: 0; }
 
 <main>
 
-<section class="pitch">
-  <p>NOLF Forever keeps the game as Monolith made it: the levels, the jokes, the music, Cate Archer. It changes how it feels to play and makes it run properly on today's PCs, which the old engine was never built for.</p>
-  <ul class="pillars">
-    <li><h2 class="h3">Feels modern</h2><p>Aim down the sights, raw mouse input, today's keys.</p></li>
-    <li><h2 class="h3">Runs right</h2><p>Correct timing at 120 frames per second and beyond.</p></li>
-    <li><h2 class="h3">Fills your screen</h2><p>Your desktop's resolution, from 4:3 to 32:9.</p></li>
-  </ul>
-</section>
-
-<section class="why" aria-labelledby="why-h">
-  <h2 id="why-h">Why I made this</h2>
-  <div class="why-text">
-    <p>I grew up with No One Lives Forever, and for a long time it was my favourite game. A spy story full of 1960s style, and a design that was top notch for its time: it was a real blast.</p>
-    <p>NOLF Forever is my tribute to that feeling. I don't want to lose the game's character. I want to bring it to today's PCs with the comforts we're used to now, and give it a fresh coat that you can see and feel.</p>
-    <p>And it should be there for anyone who wants to play it again, without knowing how to patch old game files. That's why the starter does all the work: it finds your game, sets it up and starts it.</p>
-    <p class="why-sign">Ba3on</p>
+<section class="renderer" aria-labelledby="ren-h">
+  <h2 id="ren-h">A modern DirectX&nbsp;12 renderer that keeps growing</h2>
+  <p>The graphics features you've grown used to over the years are coming to No One Lives Forever, release by release. The levels, the colours and the 1960s style stay as Monolith made them. Pull the line across and compare.</p>
+  <div class="scenes" role="group" aria-label="Feature">
+    <button type="button" aria-pressed="true" data-pos="47" data-scene="shadows" data-alt="Cate, two men and a monkey in a sunny Moroccan courtyard">Shadows</button>
+    <button type="button" aria-pressed="false" data-pos="55" data-scene="phone" data-alt="Cate in a yellow telephone box, seen from above">Ambient occlusion</button>
+    <button type="button" aria-pressed="false" data-pos="50" data-scene="gate" data-alt="The wrought-iron gate of the Dumas estate with its garden behind">Smooth edges</button>
+    <button type="button" aria-pressed="false" data-pos="27" data-scene="dmitrij" data-alt="Dmitrij Volkov, the eye-patched villain, close up in a Moroccan hallway">Textures and models</button>
   </div>
+  <figure>
+    <div class="slider" id="slider">
+      <img src="img/r-shadows-original.jpg" width="1600" height="900" alt="Cate, two men and a monkey in a sunny Moroccan courtyard, drawn as in 2000" id="cmporig">
+      <img src="img/r-shadows-ours.jpg" width="1600" height="900" alt="Cate, two men and a monkey in a sunny Moroccan courtyard, drawn by NOLF Forever" class="ours" id="cmpours">
+      <span class="line"></span><span class="knob" aria-hidden="true">&#8596;</span>
+      <span class="tag left">Original, 2000</span><span class="tag right">NOLF Forever</span>
+      <input type="range" min="0" max="100" value="47" step="1" id="sliderpos" aria-label="Where the line between the original and NOLF Forever lies">
+    </div>
+    <figcaption aria-live="polite">
+      <p data-for="shadows"><strong>Ray-traced shadows of people.</strong> Everyone stands on the ground now: soft shadows from the sun or lamp that really reaches them.</p>
+      <p data-for="phone" hidden><strong>Ray-traced ambient occlusion.</strong> Look at the floor of the telephone box: soft shade gathers under Cate's shoes and along the walls.</p>
+      <p data-for="gate" hidden><strong>MSAA 4x.</strong> The iron curls lose their jagged steps, and so do leaves, fences and glass. Shown at twice its size.</p>
+      <p data-for="dmitrij" hidden><strong>HD textures and smoothed models.</strong> Finer skin and cloth, and a rounder head where the original shows corners.</p>
+    </figcaption>
+    <p class="how">The same moment, taken in the game. Left: everything as it shipped, with the original renderer, textures and models. Right: NOLF Forever with everything on, including the optional HD texture pack (x4).</p>
+  </figure>
+  <div class="two">
+    <div>
+      <h3>In beta 0.30</h3>
+      <ul>
+        <li><strong>MSAA 4x:</strong> smooth outlines everywhere, also on fences, leaves and glass.</li>
+        <li><strong>Ray-traced ambient occlusion:</strong> soft shade where things meet.</li>
+        <li><strong>Ray-traced shadows of people:</strong> soft, and cast by the lamp or the sun that really reaches them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>On its way</h3>
+      <ul>
+        <li><strong>DLSS</strong> for NVIDIA RTX cards. It already runs in our test builds.</li>
+        <li><strong>DLSS&nbsp;5</strong>, once NVIDIA releases it for developers to build in.</li>
+        <li><strong>Ray-traced lighting</strong> for whole levels, as an option. The first tests are running.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="card">Needs a graphics card with DirectX&nbsp;12, as most from 2016 on have. The ray-traced features need an NVIDIA RTX, AMD Radeon RX 6000 or newer, or Intel Arc card. So far only an NVIDIA card has been tested (RTX 5080: 120 frames per second at 5120 × 1440 with all three on), so reports from AMD and Intel are very welcome.</p>
 </section>
 
 <section class="aim" aria-labelledby="aim-h">
   <div class="aim-text">
     <h2 id="aim-h">Raise the gun to your eye</h2>
-    <p>Hold the right mouse button and the gun comes up to the sights. The original game only had scopes. Now every gun can be aimed this way, with its front and rear sight lined up.</p>
+    <p>Hold the right mouse button and look over the sights. The original only had scopes; now every gun can be aimed.</p>
     <ul>
-      <li>Breathing sway drops while you aim, and recoil kicks less.</li>
-      <li>While you aim you walk, quietly, even with "Always run" on.</li>
-      <li>Scopes open in 0.2 seconds instead of half a second, and the mouse wheel zooms them.</li>
+      <li>Less sway, less recoil, and quiet steps while you aim.</li>
+      <li>Scopes open in 0.2 seconds, and the mouse wheel zooms them.</li>
     </ul>
-    <p class="try">Try it: hold the right mouse button on the picture, or touch and hold it, or use the button below.</p>
+    <p class="try">Try it: press and hold on the picture, or use the button below.</p>
   </div>
   <figure class="aim-shot">
     <div class="aim-frame" id="aimframe">
@@ -268,7 +324,7 @@ footer p:last-child { margin: 0; }
 
 <section class="wide" aria-labelledby="wide-h">
   <h2 id="wide-h">Your whole screen</h2>
-  <p>The game runs at your desktop's own resolution. A wider screen shows more of the world at the sides, while menus, health and ammo stay in proportion where you can see them. Choose a place and a screen shape.</p>
+  <p>The game runs at your desktop's resolution. A wider screen shows more of the world, while menus, health and ammo keep their shape. Choose a place and a screen.</p>
   <div class="wide-stage">
     <div class="wide-screen" id="widescreen" style="--ratio:1.7778">
       <img id="wideimg" src="img/village-169.jpg" width="1704" height="958" loading="lazy" alt="An Alpine village at night, seen from a balcony with a pistol in hand, on a 16:9 screen">
@@ -291,17 +347,17 @@ footer p:last-child { margin: 0; }
     </fieldset>
   </div>
   <p class="wide-note" id="widenote" aria-live="polite">16:9: 106 degrees across.</p>
-  <p class="small">All four are real screenshots of the same spot. The field of view is the original 90 degrees, measured across a 4:3 picture as the game counts it. Options &gt; Display &amp; HUD raises it to 105 if you want to see even more.</p>
+  <p class="small">Real screenshots of the same spot, at the original field of view. The options raise it further.</p>
 </section>
 
 <section class="speed" aria-labelledby="speed-h">
   <h2 id="speed-h">Above 60 frames per second, nothing breaks</h2>
-  <p>On a modern PC the old engine runs at well over 100 frames per second, and that broke the game in ways that are easy to miss. The usual advice is to lock the game at 60. NOLF Forever fixes the causes instead, so you can play at your monitor's refresh rate.</p>
+  <p>At high frame rates the original speeds up and its mouse stutters. The usual advice is to lock it at 60. NOLF Forever fixes the causes, so you can play at your monitor's refresh rate.</p>
 
   <div class="facts">
     <article>
       <h3>The game clock</h3>
-      <p>The engine counts every frame as at least a hundredth of a second. Above 100 frames per second the whole game speeds up: at 120 it runs 1.2 times too fast. Guards, doors and cutscene cameras hurry, and spoken lines start before the last one has ended. We measured 63.5 seconds of game time in 52.9 real seconds.</p>
+      <p>At 120 frames per second the original runs 1.2 times too fast: guards hurry and spoken lines overlap. Now a second is a second.</p>
       <figure class="bars" aria-label="Guards' walking speed, in units per real second">
         <figcaption>A guard's walking speed (units per second)</figcaption>
         <div class="bar"><span class="label">Original, 60 fps</span><span class="fill" style="--v:70">70</span></div>
@@ -311,23 +367,19 @@ footer p:last-child { margin: 0; }
     </article>
     <article>
       <h3>The mouse</h3>
-      <p>The engine smooths mouse movement with a Windows clock that only ticks every 16 milliseconds. In a test of the engine's own routine at 120 frames per second, the view stood still in nearly half of all frames and then jumped. NOLF Forever turns the view by exactly what the mouse moved, every frame, without smoothing or acceleration.</p>
+      <p>The view turns by exactly what your hand moved, in every frame, without smoothing or acceleration.</p>
       <figure class="bars" aria-label="Frames in which the view follows the mouse">
-        <figcaption>Frames in which the view follows the mouse (test of the engine's routine, 120 fps)</figcaption>
+        <figcaption>Frames in which the view follows the mouse (engine test, 120 fps)</figcaption>
         <div class="bar warn"><span class="label">Original</span><span class="fill" style="--v:53">53 %</span></div>
         <div class="bar good"><span class="label">NOLF Forever</span><span class="fill" style="--v:100">100 %</span></div>
       </figure>
-    </article>
-    <article>
-      <h3>Enemies and music</h3>
-      <p>Guards ask to think again "in a hundredth of a second", which used to mean every frame. With correct timing at high frame rates they would think only every other frame and move at half speed. They now update every frame, whatever your frame rate. A test checks the rule from 30 to 999 frames per second.</p>
     </article>
   </div>
 </section>
 
 <section class="cut" aria-labelledby="cut-h">
   <h2 id="cut-h">Cutscenes made for widescreen</h2>
-  <p>The cutscenes were framed for a 4:3 screen with black bars above and below. On a wide screen the original shows the edges of the sets. NOLF Forever frames every shot so that the part Monolith composed fills a 16:9 picture, with thinner bars and the subtitles inside them.</p>
+  <p>Every shot Monolith composed for 4:3 now fills a 16:9 picture, with thinner bars and the subtitles inside them.</p>
   <div class="cut-pair">
     <figure class="cut-43">
       <img src="img/cut-43.jpg" width="1280" height="960" alt="Cate in her orange dress with a headset, on a 4:3 screen with wide black bars" loading="lazy">
@@ -342,75 +394,67 @@ footer p:last-child { margin: 0; }
 
 <section class="gallery" aria-labelledby="gal-h">
   <h2 id="gal-h">Back on the job</h2>
-  <p>Some of the places Cate's assignments take her. Every picture is from NOLF Forever on this beta's test PC, two of them from cutscenes.</p>
+  <p>Some of the places Cate's assignments take her.</p>
   <ul class="shots">
     <li><figure><img src="img/g-m03s02.jpg" width="960" height="540" alt="Free fall without a parachute, chasing the man below" loading="lazy"><figcaption>Free fall without a parachute, chasing the man below</figcaption></figure></li>
     <li><figure><img src="img/g-cate-window.jpg" width="960" height="540" alt="Cate looks out over Marrakech in a cutscene" loading="lazy"><figcaption>Cate looks out over Marrakech in a cutscene</figcaption></figure></li>
     <li><figure><img src="img/g-m11s01.jpg" width="960" height="540" alt="An astronaut in a red space suit aboard a station, Earth in the window behind him" loading="lazy"><figcaption>Aboard the space station, Earth outside the window</figcaption></figure></li>
-    <li><figure><img src="img/g-m11s02.jpg" width="960" height="540" alt="The station counts down to its self-destruct" loading="lazy"><figcaption>The station counts down to its self-destruct</figcaption></figure></li>
-    <li><figure><img src="img/g-m08s02.jpg" width="960" height="540" alt="A firefight past a yellow lift" loading="lazy"><figcaption>A firefight past a yellow lift</figcaption></figure></li>
-    <li><figure><img src="img/g-m04s02.jpg" width="960" height="540" alt="A nightclub washroom with a golden door" loading="lazy"><figcaption>A nightclub washroom with a golden door</figcaption></figure></li>
     <li><figure><img src="img/g-m07s02.jpg" width="960" height="540" alt="The Dumas factory yard" loading="lazy"><figcaption>The Dumas factory yard</figcaption></figure></li>
     <li><figure><img src="img/g-m15s02.jpg" width="960" height="540" alt="A village cemetery" loading="lazy"><figcaption>A village cemetery</figcaption></figure></li>
-    <li><figure><img src="img/g-m13s01.jpg" width="960" height="540" alt="A cable car above the snow" loading="lazy"><figcaption>A cable car above the snow</figcaption></figure></li>
+    <li><figure><img src="img/g-m13s01.jpg" width="960" height="540" alt="A cable car waiting in its mountain station, snow behind the windows" loading="lazy"><figcaption>The cable car station in the Alps</figcaption></figure></li>
   </ul>
 </section>
 
-<section class="engine" aria-labelledby="eng-h">
-  <h2 id="eng-h">What the engine could already do</h2>
-  <p>LithTech, the game's engine, had more in it than the game's menus showed. NOLF Forever switches these on for you.</p>
-  <div class="two">
-    <div><h3>A borderless window</h3><p>The renderer has its own window mode. The game fills your screen without a frame, and Alt+Tab is instant. The mouse stays free while another window is in front.</p></div>
-    <div><h3>Sharp textures at an angle</h3><p>16× anisotropic filtering, which no menu offered, keeps floors and walls sharp into the distance. 32-bit textures, which were off by default, give smoother colours.</p></div>
-    <div><h3>Best quality, always</h3><p>Every graphics setting is set to its best at each start, so the game can't fall back to a low preset. Nothing to set up.</p></div>
-    <div><h3>Smooth text from your own files</h3><p>The game's letters are redrawn at your screen's size from the fonts in your own copy. They stay crisp at 1440p and 4K and keep their look.</p></div>
-  </div>
-</section>
-
 <section class="fixes" aria-labelledby="fix-h">
-  <h2 id="fix-h">Also fixed and improved</h2>
+  <h2 id="fix-h">And the rest of the comforts</h2>
   <div class="cols3">
     <div>
       <h3>Controls</h3>
       <ul>
-        <li>Keys as in today's shooters: WASD, E to use, R to reload, F for the flashlight, Q for the last weapon.</li>
-        <li>Walk, duck and aim can be held or switched on and off.</li>
-        <li>Mouse sensitivity from 1 to 100, in steps a tenth the size of Counter-Strike's.</li>
-        <li>Picking a weapon with the wheel takes it after half a second. Before, the chooser closed after three seconds and nothing happened.</li>
-        <li>Each gun keeps the ammunition you chose for it.</li>
+        <li>Today's keys, all changeable: WASD, E to use, R to reload.</li>
+        <li>Walk, duck and aim by holding or switching.</li>
+        <li>Quiet walking works, and spoken lines play to the end.</li>
       </ul>
     </div>
     <div>
-      <h3>Stealth and sound</h3>
-      <ul>
-        <li>Walking is quiet again. With "Always run" on, the original told guards you were running even while you walked, and running steps are twice as loud.</li>
-        <li>Spoken lines play to the end instead of being cut off.</li>
-      </ul>
       <h3>Picture</h3>
       <ul>
-        <li>Field of view from the original 90 up to 105 degrees. Guns keep their shape at any setting.</li>
-        <li>Intro movies keep their shape, fitted to the screen's height.</li>
-        <li>Menus keep their proportions, with the 3D objects in place.</li>
-        <li>Scopes fill the whole screen with black outside the lens.</li>
-        <li>Optional sharper textures: download Akven's free NOLF ESRGAN Upscale Pack from ModDB, and the starter sets it up. Switch between off, x2 and x4 in Display &amp; HUD; the game restarts by itself.</li>
+        <li>Borderless window with instant Alt+Tab.</li>
+        <li>Crisp menus and text at 1440p and 4K.</li>
+        <li>Optional HD textures: download Akven's free NOLF ESRGAN Upscale Pack from ModDB, and the starter sets it up.</li>
       </ul>
     </div>
     <div>
-      <h3>Setup</h3>
+      <h3>Setup and saves</h3>
       <ul>
-        <li>One double-click: the starter finds your installation, checks it and sets up its own copy, showing each step.</li>
-        <li>Your original installation and saves are never changed.</li>
-        <li>On laptops with two graphics chips it picks the fast one.</li>
+        <li>One double-click finds your game and sets up a separate copy.</li>
+        <li>Checkpoints save by themselves when your objectives change.</li>
         <li>To remove NOLF Forever, delete its folder.</li>
-      </ul>
-      <h3>Menus and saves</h3>
-      <ul>
-        <li>When your objectives change, the game saves a checkpoint by itself as soon as you are safe. It is under Load game, "Last checkpoint".</li>
-        <li>Continue, New game and Load game are on the first screen.</li>
-        <li>Options are grouped as in today's shooters: Gameplay, Display &amp; HUD, Sound, Controls.</li>
       </ul>
     </div>
   </div>
+</section>
+
+<section class="why" aria-labelledby="why-h">
+  <h2 id="why-h">Why I made this</h2>
+  <div class="why-text">
+    <p>I grew up with No One Lives Forever, and for a long time it was my favourite game. A spy story full of 1960s style, and a design that was top notch for its time: it was a real blast.</p>
+    <p>NOLF Forever is my tribute to that feeling. I don't want to lose the game's character. I want to bring it to today's PCs with the comforts we're used to now, and give it a fresh coat that you can see and feel.</p>
+    <p>And it should be there for anyone who wants to play it again, without knowing how to patch old game files. That's why the starter does all the work: it finds your game, sets it up and starts it.</p>
+    <p class="why-sign">Ba3on</p>
+  </div>
+  <div class="tip">
+    <p>If you like what I do, you can support my work with a coffee. It is a voluntary thank-you, not a payment for the game or a download: NOLF Forever stays free for everyone, and supporters get nothing extra.</p>
+    <a href="https://buymeacoffee.com/ba3on.dev" rel="noopener">Buy me a coffee</a>
+  </div>
+</section>
+
+<section class="call" aria-labelledby="call-h">
+  <div>
+    <h2 id="call-h">Your next mission starts here.</h2>
+    <p>Free, for Windows 10 and 11, with your own copy of <cite>No One Lives Forever: Game of the Year Edition</cite>. Your installation stays untouched.</p>
+  </div>
+  <a class="button" href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.30/NOLF-Forever-beta-0.30.zip">Download beta 0.30</a>
 </section>
 
 <section class="start" aria-labelledby="start-h">
@@ -428,7 +472,7 @@ footer p:last-child { margin: 0; }
     <div>
       <h3>Then</h3>
       <ol>
-        <li><a href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.23/NOLF-Forever-beta-0.23.zip">Download the zip</a> and unpack it wherever you like, but not in "Program Files".</li>
+        <li><a href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.30/NOLF-Forever-beta-0.30.zip">Download the zip</a> and unpack it wherever you like, but not in "Program Files".</li>
         <li>Double-click <code>NOLF Forever.exe</code>. The first start takes about a minute: it finds your game, copies it into the folder and starts it.</li>
         <li>If Windows says it protected your PC, that is because the program is new and not signed. Click "More info", then "Run anyway".</li>
       </ol>
@@ -456,7 +500,19 @@ footer p:last-child { margin: 0; }
   </details>
   <details>
     <summary>I prefer the old full screen.</summary>
-    <p>Add <code>-fullscreen</code> to a shortcut to <code>NOLF Forever.exe</code>.</p>
+    <p>Add <code>-fullscreen</code> to a shortcut to <code>NOLF Forever.exe</code>. It always uses the renderer from 2000.</p>
+  </details>
+  <details>
+    <summary>The picture stays black, or something looks wrong.</summary>
+    <p>Choose Options &gt; Display &amp; HUD &gt; Renderer &gt; Original; the game restarts with the renderer from 2000. If you cannot reach the menu, add the line <code>"NFRenderer" "0"</code> to <code>game\autoexec.cfg</code>. Please tell us your graphics card, so we can fix it.</p>
+  </details>
+  <details>
+    <summary>Can I switch the new graphics features off?</summary>
+    <p>Yes, each one: in Options &gt; Display &amp; HUD, or while playing with F12 (smooth edges), F11 (ambient occlusion) and F10 (shadows of people). The renderer from 2000 is there too, under Renderer. Textures look a little sharper with the new one.</p>
+  </details>
+  <details>
+    <summary>When does DLSS come?</summary>
+    <p>There is no date yet. NVIDIA's files are not in the download; a later version is planned to fetch them by itself when your card is an NVIDIA RTX. Until then MSAA 4x smooths the edges. DLSS&nbsp;5 follows once NVIDIA has released its developer files; which cards can run it is up to NVIDIA.</p>
   </details>
   <details>
     <summary>Why is the source code not published?</summary>
@@ -473,7 +529,7 @@ footer p:last-child { margin: 0; }
     <li>what happened, and in which mission</li>
     <li>your graphics card, Windows version and screen resolution</li>
     <li>the version shown under Options &gt; About</li>
-    <li>the file <code>starter.log</code>, if the game does not start</li>
+    <li>the file <code>starter.log</code>, and <code>crash.txt</code> if the game crashed (both in the NOLF Forever folder)</li>
   </ul>
   <p>Before you post <code>starter.log</code> publicly, remove your Windows user name from it if it is in there. Please don't upload game files or saves.</p>
 </section>
@@ -548,6 +604,24 @@ footer p:last-child { margin: 0; }
   document.querySelector('.wide-controls').addEventListener('focusin', warm);
   document.querySelector('.wide-controls').addEventListener('touchstart', warm, { passive: true });
   frame.addEventListener('pointerenter', function () { new Image().src = 'img/aim-ads.jpg'; });
+
+  // Renderer: the line between the original (left) and ours (right). The range input under it takes mouse, touch
+  // and the arrow keys alike.
+  var slider = document.getElementById('slider'), pos = document.getElementById('sliderpos');
+  function slide() { slider.style.setProperty('--pos', pos.value + '%'); }
+  pos.addEventListener('input', slide);
+  slide();
+  document.querySelectorAll('.scenes button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.scenes button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      var s = b.getAttribute('data-scene'), alt = b.getAttribute('data-alt');
+      pos.value = b.getAttribute('data-pos'); slide();  // the line where the two pictures differ most
+      var o = document.getElementById('cmporig'), u = document.getElementById('cmpours');
+      o.src = 'img/r-' + s + '-original.jpg'; o.alt = alt + ', drawn as in 2000';
+      u.src = 'img/r-' + s + '-ours.jpg'; u.alt = alt + ', drawn by NOLF Forever';
+      document.querySelectorAll('.renderer figcaption p').forEach(function (p) { p.hidden = p.getAttribute('data-for') !== s; });
+    });
+  });
 })();
 </script>
 </body>
