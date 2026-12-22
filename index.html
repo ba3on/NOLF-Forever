@@ -80,10 +80,6 @@ main > section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .why-text { border-left: 4px solid var(--mustard); padding-left: clamp(1rem, 3vw, 2rem); max-width: 64ch; }
 .why-text p { font-size: clamp(1.1rem, 1.6vw, 1.25rem); }
 .why-sign { font-style: italic; margin: 0; }
-.tip { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; }
-.tip p { margin: 0; max-width: 46ch; }
-.tip a { border: 2px solid currentColor; color: inherit; font-weight: bold; text-decoration: none; padding: .6rem 1.2rem; }
-.tip a:hover { background: var(--mustard); border-color: var(--mustard); color: var(--aubergine-deep); }
 
 /* Renderer: one moment, the original on the left of the line and ours on the right */
 .renderer { background: var(--aubergine-deep); color: #fff; }
@@ -244,7 +240,7 @@ footer p:last-child { margin: 0; }
       </ul>
     </nav>
     <p class="needs">Free, for Windows 10 and 11. You need your own copy of <cite>No One Lives Forever: Game of the Year Edition</cite> (English) installed. Your installation stays untouched.</p>
-    <p class="notice">A free add-on made by Ba3on (<a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries.</p>
+    <p class="notice">A free add-on made by Ba3on (<a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>). This add-on is not made by or supported by Monolith Productions, or any of its affiliates and subsidiaries. Not affiliated with or endorsed by Warner Bros., Activision, 20th Century Studios, NVIDIA, AMD, Intel or Microsoft. Trademarks belong to their owners.</p>
   </div>
   <figure class="hero-shot">
     <img src="img/hero-cate.jpg" width="1704" height="958" alt="Cate Archer in a red and white racing suit, pistol raised, in a hotel room" fetchpriority="high">
@@ -351,7 +347,7 @@ footer p:last-child { margin: 0; }
 </section>
 
 <section class="speed" aria-labelledby="speed-h">
-  <h2 id="speed-h">Above 60 frames per second, nothing breaks</h2>
+  <h2 id="speed-h">Made to run above 60 frames per second</h2>
   <p>At high frame rates the original speeds up and its mouse stutters. The usual advice is to lock it at 60. NOLF Forever fixes the causes, so you can play at your monitor's refresh rate.</p>
 
   <div class="facts">
@@ -429,7 +425,7 @@ footer p:last-child { margin: 0; }
       <ul>
         <li>One double-click finds your game and sets up a separate copy.</li>
         <li>Checkpoints save by themselves when your objectives change.</li>
-        <li>To remove NOLF Forever, delete its folder.</li>
+        <li>To remove NOLF Forever, delete its folder. On PCs with two graphics chips, one Windows graphics setting stays behind.</li>
       </ul>
     </div>
   </div>
@@ -442,10 +438,6 @@ footer p:last-child { margin: 0; }
     <p>NOLF Forever is my tribute to that feeling. I don't want to lose the game's character. I want to bring it to today's PCs with the comforts we're used to now, and give it a fresh coat that you can see and feel.</p>
     <p>And it should be there for anyone who wants to play it again, without knowing how to patch old game files. That's why the starter does all the work: it finds your game, sets it up and starts it.</p>
     <p class="why-sign">Ba3on</p>
-  </div>
-  <div class="tip">
-    <p>If you like what I do, you can support my work with a coffee. It is a voluntary thank-you, not a payment for the game or a download: NOLF Forever stays free for everyone, and supporters get nothing extra.</p>
-    <a href="https://buymeacoffee.com/ba3on.dev" rel="noopener">Buy me a coffee</a>
   </div>
 </section>
 
@@ -474,7 +466,7 @@ footer p:last-child { margin: 0; }
       <ol>
         <li><a href="https://github.com/ba3on/NOLF-Forever/releases/download/beta-0.30/NOLF-Forever-beta-0.30.zip">Download the zip</a> and unpack it wherever you like, but not in "Program Files".</li>
         <li>Double-click <code>NOLF Forever.exe</code>. The first start takes about a minute: it finds your game, copies it into the folder and starts it.</li>
-        <li>If Windows says it protected your PC, that is because the program is new and not signed. Click "More info", then "Run anyway".</li>
+        <li>If Windows says it protected your PC, that is because the program is new and not signed. Compare the checksum in the <a href="https://github.com/ba3on/NOLF-Forever/releases">release notes</a> first, then click "More info" and "Run anyway".</li>
       </ol>
     </div>
   </div>
@@ -516,7 +508,7 @@ footer p:last-child { margin: 0; }
   </details>
   <details>
     <summary>Why is the source code not published?</summary>
-    <p>Most of it is Monolith's game code, released for modders under a licence that allows free add-ons like this one but forbids passing the code itself on. The parts written for NOLF Forever could be published separately later.</p>
+    <p>Most of it is Monolith's game code, released for modders under a licence that allows free add-ons under certain conditions but forbids passing the code itself on. The parts written for NOLF Forever could be published separately later.</p>
   </details>
 </section>
 
@@ -537,7 +529,7 @@ footer p:last-child { margin: 0; }
 
 <footer>
   <p>Every release and the problem reports are on <a href="https://github.com/ba3on/NOLF-Forever">GitHub</a>.</p>
-  <p>NOLF Forever is free and may not be sold.</p>
+  <p>NOLF Forever is free and may not be sold. Provided as is, without warranty. Use at your own risk, as far as the law allows.</p>
   <p>Screenshots show <cite>No One Lives Forever</cite> and its characters, which belong to their rights holders. They are shown here only to describe this add-on.</p>
   <p>Thanks to Elisha Riedlinger for <a href="https://github.com/elishacloud/dinputto8">dinputto8</a>, which makes the game's input work on modern Windows.</p>
 </footer>
