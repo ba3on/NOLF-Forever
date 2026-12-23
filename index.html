@@ -532,6 +532,7 @@ footer p:last-child { margin: 0; }
   <p>NOLF Forever is free and may not be sold. Provided as is, without warranty. Use at your own risk, as far as the law allows.</p>
   <p>Screenshots show <cite>No One Lives Forever</cite> and its characters, which belong to their rights holders. They are shown here only to describe this add-on.</p>
   <p>Thanks to Elisha Riedlinger for <a href="https://github.com/elishacloud/dinputto8">dinputto8</a>, which makes the game's input work on modern Windows.</p>
+  <p id="privacy">Privacy: This page sets no cookies. To count visits and clicks on the download, your browser sends a short message to <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a service run from Ireland with servers in Germany and Finland. It carries your IP address, browser type, language and the page you came from. GoatCounter does not save the IP address: it uses it to tell your rough location and, for up to 8 hours, to recognise a repeat visit. This page and the download are hosted by GitHub, which <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">logs visitors' IP addresses</a> for security. Questions: <a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>.</p>
 </footer>
 
 <script>
@@ -613,6 +614,34 @@ footer p:last-child { margin: 0; }
       u.src = 'img/r-' + s + '-ours.jpg'; u.alt = alt + ', drawn by NOLF Forever';
       document.querySelectorAll('.renderer figcaption p').forEach(function (p) { p.hidden = p.getAttribute('data-for') !== s; });
     });
+  });
+})();
+
+(function () {
+  // Counts visits and download clicks at GoatCounter: no cookies, nothing stored in the browser.
+  // Only on the public page, not in a copy on somebody's PC.
+  var counter = 'ba3on';
+  var isPublic = location.href.indexOf('https://ba3on.github.io/NOLF-Forever/') === 0;
+  if (!isPublic) return;
+  function count(path, event) {
+    var url = 'https://' + counter + '.goatcounter.com/count?p=' + encodeURIComponent(path) +
+      (event ? '&e=true' : '&r=' + encodeURIComponent(document.referrer)) +
+      (navigator.webdriver ? '&b=153' : '') +               // a program, not a visitor
+      '&rnd=' + Math.random().toString(36).slice(2, 7);     // so that no copy is taken from the cache
+    if (!navigator.sendBeacon || !navigator.sendBeacon(url)) new Image().src = url;
+  }
+  // A page opened in the background counts once it is looked at.
+  function visit() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', visit);
+    count(location.pathname);
+  }
+  document.addEventListener('visibilitychange', visit);
+  visit();
+  document.querySelectorAll('a[href*="/releases/download/"]').forEach(function (a) {
+    function click() { count('download-beta-0.30', true); }
+    a.addEventListener('click', click);
+    a.addEventListener('auxclick', function (e) { if (e.button === 1) click(); });  // middle button
   });
 })();
 </script>
