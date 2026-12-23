@@ -179,7 +179,7 @@ summary { cursor: pointer; font-weight: bold; font-size: 1.15rem; }
 details p { margin: .75rem 0 .25rem; }
 
 .beta h3 { margin-top: 2rem; }
-footer { background: var(--aubergine); color: #fff; padding: 3rem var(--pad); font-size: 1rem; }
+footer { background: var(--aubergine); color: #fff; padding: 3rem var(--pad); font-size: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 4rem; }
 footer p:last-child { margin: 0; }
 
 @media (max-width: 60rem) {
@@ -187,7 +187,7 @@ footer p:last-child { margin: 0; }
   .aim, .facts, .cols3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 44rem) {
-  .two, .start .cols, .cut-pair { grid-template-columns: minmax(0, 1fr); }
+  .two, .start .cols, .cut-pair, footer { grid-template-columns: minmax(0, 1fr); }
   .bar { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .wide-controls { justify-content: flex-start; }
 }
@@ -528,10 +528,12 @@ footer p:last-child { margin: 0; }
 </main>
 
 <footer>
+  <div>
   <p>Every release and the problem reports are on <a href="https://github.com/ba3on/NOLF-Forever">GitHub</a>.</p>
   <p>NOLF Forever is free and may not be sold. Provided as is, without warranty. Use at your own risk, as far as the law allows.</p>
   <p>Screenshots show <cite>No One Lives Forever</cite> and its characters, which belong to their rights holders. They are shown here only to describe this add-on.</p>
   <p>Thanks to Elisha Riedlinger for <a href="https://github.com/elishacloud/dinputto8">dinputto8</a>, which makes the game's input work on modern Windows.</p>
+  </div>
   <p id="privacy">Privacy: This page sets no cookies. To count visits and clicks on the download, your browser sends a short message to <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a service run from Ireland with servers in Germany and Finland. It carries your IP address, browser type, language and the page you came from. GoatCounter does not save the IP address: it uses it to tell your rough location and, for up to 8 hours, to recognise a repeat visit. This page and the download are hosted by GitHub, which <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">logs visitors' IP addresses</a> for security. Questions: <a href="mailto:ba3on.dev@gmail.com">ba3on.dev@gmail.com</a>.</p>
 </footer>
 
